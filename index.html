@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+try { if(localStorage.getItem('scope.appearance')==='night') document.documentElement.dataset.theme='night' } catch {}
+</script>
+<title>Scope</title>
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="night.css">
+<link rel="stylesheet" href="editorial.css">
+<script defer src="library.js"></script>
+<script defer src="videos.js"></script>
+<script defer src="texture.js"></script>
+<script defer src="moon-map.js"></script>
+<script defer src="globe.js"></script>
+<script defer src="lunar.js"></script>
+<script defer src="search.js"></script>
+<script defer src="motion.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="save" viewBox="0 0 24 24"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4z"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="star" viewBox="0 0 24 24"><path d="M10 3Q10 13 1 13Q10 13 10 22Q10 13 19 13Q10 13 10 3Z" fill="currentColor"/><path d="M19 1v6m-3-3h6"/></symbol>
+ <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+ <symbol id="glass" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</svg>
+<header><nav class="width">
+ <button type="button" class="brand" aria-label="Scope"><svg viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(33 22 22)" stroke-width="2.7"><circle cx="22" cy="22" r="19"/><ellipse cx="22" cy="22" rx="12" ry="19"/><ellipse cx="22" cy="22" rx="4" ry="19"/></g></svg>Scope</button>
+ <button class="navlink" id="home" data-t="home"></button>
+ <button class="navlink" id="saved"><svg><use href="#save"/></svg><span data-t="saved"></span><small id="count"></small></button>
+ <select id="language" aria-label="Language"><option value="ru">RU</option><option value="en">EN</option><option value="kk">ҚАЗ</option></select>
+ <button id="theme" aria-label="Ночная тема">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.5 9.5 0 0 1 10 3A9.5 9.5 0 1 0 21 14Z"/><path d="M17 3v6m-3-3h6"/></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+ </button>
+ <button class="dark" id="ask"><svg><use href="#star"/></svg>Scope AI</button>
+</nav></header>
+<main class="width">
+ <section id="hero">
+  <div class="copy">
+   <h1><span id="first"></span><br><em id="second"></em></h1>
+   <form id="searchForm"><svg><use href="#glass"/></svg><input type="search" id="q" maxlength="140" autocomplete="off"><button><svg><use href="#arrow"/></svg></button></form>
+   <div id="quick"></div>
+   <button id="phase"><span aria-hidden="true"></span><b></b> ↻</button>
+  </div>
+  <div class="world"><div id="stars" aria-hidden="true"></div>
+   <svg class="orbit" viewBox="0 0 560 420" aria-hidden="true"><g transform="rotate(-22 280 210)"><ellipse cx="280" cy="210" rx="282" ry="75"/><circle cx="1" cy="222" r="6"/><circle cx="553" cy="191" r="8"/></g><g transform="rotate(39 280 210)"><ellipse cx="280" cy="210" rx="249" ry="136" stroke-dasharray="3 5"/></g></svg>
+   <canvas id="earth" tabindex="0" role="img"></canvas>
+   <svg class="orbit front" viewBox="0 0 560 420" aria-hidden="true"><g transform="rotate(-22 280 210)"><path d="M-2 210a282 75 0 0 0 564 0"/><circle cx="398" cy="278" r="6"/></g></svg>
+   <span id="drag"></span>
+  </div>
+ </section>
+ <section id="catalog">
+   <div class="bar"><h2 id="title"></h2><button id="random"><svg><use href="#shuffle"/></svg><span data-t="random"></span></button></div>
+   <div id="categories"></div>
+   <div id="list"></div>
+ </section>
+ <footer><a href="experiment.html" data-t="lab"></a><a href="magazine.html" data-t="mag"></a><button id="about" data-t="about"></button></footer>
+</main>
+<dialog id="topic"></dialog><dialog id="assistant"></dialog><dialog id="sources"></dialog>
+</body></html>

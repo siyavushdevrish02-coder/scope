@@ -1,0 +1,110 @@
+/* Подборка по времени остаётся частью журнальной шапки. */
+#date { margin-right: auto; padding-left: 9px }
+#reading-plan {
+  min-height: 45px;
+  gap: 9px;
+  border-radius: 26px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 580;
+}
+#reading-plan svg { color: #ff996d; width: 20px }
+#reading-plan:hover { background: #40413c }
+.done-mark { display: inline-flex; gap: 3px; align-items: center; color: #23644d }
+.done-mark svg { width: 16px; height: 16px; stroke-width: 2.5 }
+.feature .done-mark { color: white }
+.meta { flex-wrap: wrap; row-gap: 2px }
+
+/* Состав подборки и итог используют один и тот же список. */
+#plan, .recap { padding: 34px }
+#plan, #reader:has(.recap) { width: min(94%, 498px) }
+#plan .close, .recap .close { top: 12px; right: 12px; background: none; box-shadow: none }
+#plan h2, .recap h2 { font-size: 34px; margin-right: 24px }
+#plan p, .recap p { color: var(--muted); font-size: 15px }
+.durations {
+  display: flex;
+  background: #eeede7;
+  padding: 4px;
+  border-radius: 14px;
+  margin-top: 24px;
+}
+.durations button {
+  flex: 1;
+  justify-content: center;
+  border-radius: 11px;
+  font-weight: 600;
+  min-height: 43px;
+}
+.durations [aria-pressed=true] {
+  color: #a53513; background: white; box-shadow: 0 1px 4px #24220d17;
+}
+.queue { padding: 0; margin: 0 }
+.queue li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.queue .art { width: 63px; height: 49px; border-radius: 7px; flex-shrink: 0 }
+.queue small, .queue svg { margin-left: auto; flex-shrink: 0 }
+.queue small { color: var(--muted); font-weight: 500 }
+.queue svg { color: #226049 }
+.plan-actions, .reader-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap }
+.plan-actions { margin-top: 20px }
+#replan, .pause { min-height: 44px; color: var(--muted); font-size: 15px }
+#replan:hover, .pause:hover { color: var(--red) }
+#plan button:disabled { opacity: .5; cursor: default }
+.seal {
+  display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 16px;
+  background: #daeae2; color: #225541; border-radius: 50%;
+}
+#back-to-feed { margin-top: 20px }
+
+/* В окне чтения меняется только размер текста статьи. */
+.reader-tools { display: flex; align-items: center; gap: 2px }
+.reader-tools button { width: 42px; height: 42px; justify-content: center; border-radius: 50% }
+.reader-tools button:disabled { opacity: .35; cursor: default }
+.reader-tools button:hover:enabled { background: #edece6 }
+#smaller { font-size: 14px }
+#larger { font-size: 19px }
+#reader .copy p { font-size: var(--reading-size, 18px) }
+.reader-actions { justify-content: flex-end; border-top: 1px solid var(--line); padding-top: 18px }
+.reader-actions .primary { gap: 9px }
+#reader .byline { gap: 8px; font-size: 15px }
+#reader progress {
+  display: block; width: 100%; height: 4px; margin: 6px 0 20px;
+  appearance: none; border: 0; border-radius: 2px; overflow: hidden;
+  background: var(--line); color: var(--red);
+}
+#reader progress::-webkit-progress-bar { background: var(--line) }
+#reader progress::-webkit-progress-value { background: var(--red) }
+#reader progress::-moz-progress-bar { background: var(--red) }
+
+@media (max-width: 720px) {
+  .heading { row-gap: 18px }
+  #date { display: none }
+  #reading-plan { font-size: 14px; padding: 0 14px; min-height: 42px; gap: 7px }
+  #plan, .recap { padding: 26px 20px }
+  #plan h2, .recap h2 { font-size: 29px; margin-right: 30px }
+  .queue li { gap: 11px; font-size: 14px }
+  .queue .art { width: 50px; height: 44px }
+  .plan-actions, .reader-actions { gap: 10px }
+  .reader-actions { justify-content: space-between }
+  #complete { padding: 12px 15px; font-size: 14px }
+  #reading-plan svg { width: 17px }
+  .row .done-mark { font-size: 12px }
+}
+@media (max-width: 380px) {
+  #reading-plan { font-size: 13px; padding-inline: 12px }
+  .reader-actions .primary { gap: 4px; padding-inline: 12px }
+  .reader-tools button { width: 36px }
+  .reader-actions .primary svg { display: none }
+  #plan, .recap { padding-inline: 16px }
+  .queue .art { width: 42px }
+}

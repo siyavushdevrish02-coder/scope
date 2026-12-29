@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>Scope</title>
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="feed.css">
+  <link rel="stylesheet" href="reading.css">
+  <link rel="stylesheet" href="video.css">
+  <link rel="stylesheet" href="focus.css">
+  <script defer src="issue.js"></script>
+  <script defer src="stories.js"></script>
+  <script defer src="reading.js"></script>
+  <script defer src="scenes.js"></script>
+  <script defer src="video.js"></script>
+  <script defer src="explain.js"></script>
+  <script defer src="feed.js"></script>
+</head>
+<body>
+  <a href="index.html" id="lab-back" style="display:block;padding:10px 5%;background:#19263a;color:white;text-decoration:none">← Scope</a>
+  <!-- Общие контуры иконок. Подписи кнопок зависят от выбранного языка. -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5.5 4.5A1.5 1.5 0 0 1 7 3h10a1.5 1.5 0 0 1 1.5 1.5V21L12 16.6 5.5 21Z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.5q0-2 2-1l13 7.5q2 1 0 2L8 20.5q-2 1-2-1Z"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="./index.html" aria-label="Scope">
+        <svg viewBox="0 0 42 42" aria-hidden="true">
+          <path d="M21 2 20 40M2 21 40 20M7 7 34 35M8 35 34 6M14 4 27 38M4 28 38 13M4 14 38 28M14 38 28 4"/>
+        </svg>Scope
+      </a>
+      <nav id="sections">
+        <button id="home" aria-pressed="true" data-text="home"></button>
+        <button id="saved" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#bookmark"/></svg>
+          <span data-text="saved"></span><span id="saved-count"></span>
+        </button>
+      </nav>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></svg>
+        <input id="query" type="search" autocomplete="off">
+        <kbd>⌘ K</kbd>
+      </label>
+      <div id="languages" role="group">
+        <button lang="ru" aria-label="Русский" data-lang="ru">RU</button>
+        <button lang="kk" aria-label="Қазақша" data-lang="kk">ҚАЗ</button>
+        <button lang="en" aria-label="English" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="heading">
+      <div>
+        <h1 id="title"></h1>
+        <p id="purpose" data-text="purpose"></p>
+      </div>
+      <button id="reading-plan" aria-haspopup="dialog" hidden>
+        <svg aria-hidden="true"><use href="#clock"/></svg>
+        <span></span>
+      </button>
+    </div>
+    <section id="ask" aria-labelledby="title">
+      <form id="ask-form">
+        <input id="question" autocomplete="off" maxlength="250" required>
+        <button class="primary" data-text="explain"></button>
+      </form>
+      <div id="suggestions"></div>
+      <div id="response" aria-live="polite"></div>
+    </section>
+    <div class="tools">
+      <nav id="topics"></nav>
+      <button id="preferences">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg>
+        <span data-text="interests"></span>
+      </button>
+    </div>
+    <section id="feed"></section>
+    <section id="archive" aria-labelledby="more-title" hidden>
+      <h2 id="more-title" data-text="others"></h2>
+      <div id="earlier"></div>
+    </section>
+    <footer><span id="count" role="status"></span><span data-text="demo"></span></footer>
+  </main>
+
+  <dialog id="reader" aria-labelledby="story-title"></dialog>
+  <dialog id="plan" aria-labelledby="plan-title"></dialog>
+  <dialog id="editor" aria-labelledby="settings-title"></dialog>
+  <dialog id="cinema" aria-labelledby="clip-title"></dialog>
+</body>
+</html>

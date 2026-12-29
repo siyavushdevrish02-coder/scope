@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scope</title>
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="lab.css">
+<script defer src="issue.js"></script>
+<script defer src="stories.js"></script>
+<script defer src="rank.js"></script>
+<script defer src="lab-data.js"></script>
+<script defer src="lab.js"></script>
+<body>
+<header><nav>
+  <a class="logo" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.8"><ellipse cx="20" cy="20" rx="16" ry="8" transform="rotate(-40 20 20)"/><ellipse cx="20" cy="20" rx="16" ry="8" transform="rotate(40 20 20)"/></g></svg>Scope</a>
+  <span class="current" data-t="lab"></span>
+  <button id="method" data-t="method"></button>
+  <a class="journal" href="magazine.html"><span data-t="journal"></span> ↗</a>
+  <div id="langs"><button data-lang="ru">RU</button><button data-lang="kk">ҚАЗ</button><button data-lang="en">EN</button></div>
+</nav></header>
+<main>
+  <section class="intro">
+    <div><h1 data-t="title"></h1><p data-t="intro"></p></div>
+    <div class="actions"><button id="upload"><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 15V3m-5 5 5-5 5 5"/></svg><span data-t="upload"></span></button><button id="export"><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg><span data-t="download"></span></button></div>
+  </section>
+  <div class="workspace">
+    <aside><div class="row"><h2 data-t="knobs"></h2><button id="reset" data-t="reset"></button></div>
+      <div id="sliders"></div>
+      <div class="balance"><label for="mix"><b data-t="balance"></b><output id="value"></output></label>
+      <input id="mix" type="range" min="0" max="100" value="75">
+      <div class="row endpoints"><span data-t="familiar"></span><span data-t="explore"></span></div>
+      <p data-t="hint"></p></div>
+    </aside>
+    <section class="panel">
+      <div id="metrics" aria-live="polite"></div>
+      <div class="chart-head"><b data-t="before"></b><span id="source"></span><b data-t="after"></b></div>
+      <div id="chart"></div>
+      <div class="foot"><span data-t="inspect"></span><button id="more"></button></div>
+    </section>
+  </div>
+  <footer><small>Scope / 2026</small><button id="example" data-t="try"></button></footer>
+</main>
+<dialog><button id="close">×</button><div id="info"></div></dialog>
+</body></html>
